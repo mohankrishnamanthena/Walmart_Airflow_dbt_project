@@ -41,113 +41,155 @@ The main objectives of this project are:
 
 The project follows a simple orchestration and transformation workflow:
 
-```text
-              Walmart Dataset
-                     │
-                     ▼
-              Data Pipeline
-                     │
-                     ▼
-              Apache Airflow
-                     │
-                     ▼
-                  dbt
-                     │
-                     ▼
-             SQL Transformations
-                     │
-                     ▼
-              dbt Data Models
-                     │
-                     ▼
-             Analytical Dataset
+    Walmart Dataset
+           │
+           ▼
+    Data Pipeline
+           │
+           ▼
+    Apache Airflow
+           │
+           ▼
+          dbt
+           │
+           ▼
+    SQL Transformations
+           │
+           ▼
+    dbt Data Models
+           │
+           ▼
+    Analytical Dataset
 
+---
 
-Project Structure
-airflow_dbt_project/
-│
-├── dags/
-│   └── Airflow DAG files
-│
-├── dbt/
-│   ├── models/
-│   ├── tests/
-│   ├── dbt_project.yml
-│   └── other dbt configuration files
-│
-├── docker-compose.yml
-│
-└── README.md
+## Project Structure
 
-Airflow Workflow
-Start
-  │
-  ▼
-Source Data
-  │
-  ▼
-Airflow DAG
-  │
-  ▼
-Execute Pipeline Tasks
-  │
-  ▼
-Run dbt Transformations
-  │
-  ▼
-Complete
+    airflow_dbt_project/
+    │
+    ├── dags/
+    │   └── Airflow DAG files
+    │
+    ├── dbt/
+    │   ├── models/
+    │   ├── tests/
+    │   ├── dbt_project.yml
+    │   └── Other dbt configuration files
+    │
+    ├── docker-compose.yml
+    │
+    └── README.md
 
-dbt workflow
-Source Data
-     │
-     ▼
-dbt Models
-     │
-     ▼
-SQL Transformations
-     │
-     ▼
-Transformed Data
+---
 
+## Airflow Workflow
 
-Pipeline Execution
-1. Walmart data is provided as the source.
-          ↓
-2. Airflow starts the pipeline.
-          ↓
-3. Airflow executes the configured tasks.
-          ↓
-4. dbt transformations are executed.
-          ↓
-5. SQL models transform the data.
-          ↓
-6. dbt tests validate the transformed data.
-          ↓
-7. Final transformed data is available for analysis.
+Apache Airflow is responsible for orchestrating the data workflow.
 
-Data Engineering Concepts Demonstrated
+The general Airflow workflow is:
 
-This project demonstrates several important Data Engineering concepts:
+    Start
+      │
+      ▼
+    Source Data
+      │
+      ▼
+    Airflow DAG
+      │
+      ▼
+    Execute Pipeline Tasks
+      │
+      ▼
+    Run dbt Transformations
+      │
+      ▼
+    Complete
 
-Workflow Orchestration
+Airflow coordinates the execution of the pipeline tasks and provides a centralized interface for monitoring the workflow.
+
+---
+
+## dbt Workflow
+
+dbt is used for SQL-based data transformation and data modeling.
+
+The general dbt workflow is:
+
+    Source Data
+         │
+         ▼
+      dbt Models
+         │
+         ▼
+    SQL Transformations
+         │
+         ▼
+    Transformed Data
+
+The dbt models contain SQL transformations that prepare the source data for analytical use.
+
+---
+
+## Pipeline Execution
+
+The overall pipeline execution can be summarized as follows:
+
+    1. Walmart data is provided as the source.
+              ↓
+    2. Airflow starts the pipeline.
+              ↓
+    3. Airflow executes the configured tasks.
+              ↓
+    4. dbt transformations are executed.
+              ↓
+    5. SQL models transform the data.
+              ↓
+    6. dbt tests validate the transformed data.
+              ↓
+    7. Final transformed data is available for analysis.
+
+---
+
+## Data Engineering Concepts Demonstrated
+
+This project demonstrates several important Data Engineering concepts.
+
+### Workflow Orchestration
 
 Apache Airflow is used to coordinate and automate pipeline tasks.
 
-Data Transformation
+It manages the execution order of tasks and provides workflow monitoring capabilities.
+
+### Data Transformation
 
 dbt is used to transform raw/source data using SQL.
 
-Data Modeling
+The transformations prepare the data for analytical use.
+
+### Data Modeling
 
 dbt models organize transformed data into structured datasets.
 
-Data Quality
+This provides a modular and maintainable approach to data transformation.
 
-dbt tests can be used to validate the quality and consistency of transformed data.
+### Data Quality
 
-Containerization
+dbt tests are used to validate the quality and consistency of transformed data.
 
-Docker provides a reproducible environment for running the project.
+These tests help identify issues such as missing values, duplicate records, and invalid relationships.
 
+### Containerization
 
+Docker provides a reproducible environment for running the project components.
 
+It helps ensure that the required services and dependencies can be configured consistently across development environments.
+
+---
+
+## Conclusion
+
+The Walmart Airflow + dbt project demonstrates how Apache Airflow and dbt can be used together to build an automated and maintainable data engineering workflow.
+
+Airflow handles workflow orchestration, while dbt manages SQL-based data transformation and modeling.
+
+The project provides practical experience with modern Data Engineering tools and demonstrates the integration of orchestration, transformation, data modeling, data quality, and containerization.
